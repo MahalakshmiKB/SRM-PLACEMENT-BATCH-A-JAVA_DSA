@@ -1,0 +1,84 @@
+53. MAXIMUM SUBARRAY
+
+Brute Force - O(n^3)
+
+Better Approach - O(n^2)  TLE
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int max=Integer.MIN_VALUE;
+        for(int i=0;i<nums.length;i++){
+            int sum=0;
+            for(int j=i;j<nums.length;j++){
+                sum+=nums[j];
+                // if(sum>max){
+                //     max=sum;
+                // }
+                max=Math.max(max,sum);
+            }
+        }
+        return max;
+    }
+}
+
+Optimal Approach - O(n)-> Kadane's Algorithm 
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxsum=Integer.MIN_VALUE;
+        int sum=0;
+        for(int i=0;i<nums.length;i++){
+           sum+=nums[i];
+           if(sum>maxsum){
+            maxsum=sum;
+           }
+           if(sum<0){
+            sum=0;
+           }
+        }
+        return maxsum;
+    }
+}
+
+169.MAJORITY ELEMENT 
+
+Brute Force - O(n^2)
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        for(int i=0;i<nums.length;i++){
+            int count=0;
+            for(int j=0;j<nums.length;j++){
+                if(nums[i]==nums[j]){
+                    count++;
+                }
+            }
+            if(count>nums.length/2){
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+Better Approach - O(n log n) ->Sort the Array and return middle element 
+
+Optimal Approach - Boyer Moore Voting Algorithm O(n)
+
+class Solution {
+    public int majorityElement(int[] nums) {
+      int count=0;//vote
+      int candi=0;
+      for(int i=0;i<nums.length;i++){
+        if(count==0){
+            candi=nums[i];
+        }
+        if(nums[i]==candi){
+            count++;
+        }
+        else{
+            count--;
+        }
+      }
+      return candi;
+    }
+}
