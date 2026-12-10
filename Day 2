@@ -177,3 +177,38 @@ class Solution {
         return Water;
     }
 }
+
+242.VALID ANAGRAM
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] arr=s.toCharArray();
+        char[] arrcheck=t.toCharArray();
+        Arrays.sort(arr);
+        Arrays.sort(arrcheck);
+        boolean isanagram=false;
+        if(arr.length==arrcheck.length){
+        for(int i=0;i<arr.length;i++){
+            if(arr[i]==arrcheck[i]){
+                isanagram=true;
+            }
+            else{
+                return false;
+            }
+        }
+        }
+        return isanagram;
+    
+     }
+}
+
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] arr=s.toCharArray();
+        char[] arrcheck=t.toCharArray();
+        Arrays.sort(arr);
+        Arrays.sort(arrcheck);
+    
+    return Arrays.equals(arr,arrcheck);
+     }
+}
