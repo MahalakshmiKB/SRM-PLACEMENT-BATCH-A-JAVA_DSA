@@ -1,0 +1,207 @@
+796.ROTATE STRING 
+
+Brute Force - O(n^2)
+
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        int n=s.length();
+        char[] arr=s.toCharArray();
+        
+        boolean equal=false;
+        for(int i=0;i<s.length();i++){
+            char last=arr[n-1];
+            for(int j=n-1;j>0;j--){
+                arr[j]=arr[j-1];
+            }
+            arr[0]=last;
+            if(Arrays.equals(arr,goal.toCharArray())){
+            return true;
+        }
+        }
+        
+        return s.equals(goal);
+    }
+}
+
+Substring - O(n^2)
+
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i=0;i<s.length();i++){
+            String rotated=s.substring(i)+s.substring(0,i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+O(n^2)
+
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length()!=goal.length()){
+            return false;
+        }
+        return (s+s).contains(goal);
+    }
+}
+
+392.IS SUBSEQUENCE
+
+class Solution {
+    public boolean isSubsequence(String s, String t) {
+        
+        int i=0;
+        int j=0;
+        while(j<t.length()&&i<s.length()){
+            if(s.charAt(i)==t.charAt(j)){
+                i++;
+                j++;
+            }
+            else{
+                j++;
+            }
+        }
+        return i==s.length();
+    }
+}
+
+206.REVERSE LINKED LIST 
+class Solution {
+    public ListNode reverseList(ListNode head) {
+        ListNode prev=null;
+        ListNode curr=head;
+        while(curr!=null){
+           ListNode next=curr.next;
+           curr.next=prev;
+           prev=curr;
+           curr=next;
+        }
+        return prev;
+    }
+}
+
+876.MIDDLE OF THE LINKED LIST
+
+Optimal Approach
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode fast=head;
+        ListNode slow=head;
+        while(fast!=null&&fast.next!=null){
+            fast=fast.next.next;
+            slow=slow.next;
+        }
+        return slow;
+        
+    }
+}
+
+141.LINKED LIST CYCLE 
+
+Optimal Approach
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode fast=head;
+        ListNode slow=head;
+        while(fast!=null&&fast.next!=null){
+            fast=fast.next.next;
+            slow=slow.next;
+            if(fast==slow){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+142.LINKED LIST CYCLE II
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        ListNode fast=head;
+        ListNode slow=head;
+        
+        while(fast!=null&&fast.next!=null){
+            fast=fast.next.next;
+            slow=slow.next;
+            
+            if(fast==slow){
+               slow=head;
+               while(slow!=fast){
+                slow=slow.next;
+                fast=fast.next;
+               }
+               return slow;
+            }
+        }
+        return null;
+        
+    }
+} 
+
+2096.DELETE THE MIDDLE NODE OF A LINKED LIST 
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if(head.next==null){
+            return null;
+        }
+        ListNode slow=head;
+        ListNode fast=head;
+        ListNode prev=null;
+        while(fast!=null && fast.next!=null){
+            prev=slow;
+            fast=fast.next.next;
+            slow=slow.next;
+        }
+        prev.next=slow.next;
+        return head;
+
+    }
+}
+
+83.REMOVE DUPLICATES FROM SORTED LIST
+
+One Pointer method
+
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        ListNode slow=head;
+        while(slow!=null&&slow.next!=null){
+            if(slow.val==slow.next.val){
+                slow.next=slow.next.next;
+            }
+            else{
+            slow=slow.next;}
+        }
+        return head;
+    }
+}
+
+160.INTERSECTION OF TWO LINKED LIST
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode pA=headA;
+        ListNode pB=headB;
+        while(pA!=pB){
+            if(pA==null){
+                pA=headB;
+            }
+            else{
+                pA=pA.next;
+            }
+            if(pB==null){
+                pB=headA;
+            }
+            else{
+                pB=pB.next;
+            }
+        }
+        return pA;
+       
+    }
+}
