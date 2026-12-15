@@ -152,3 +152,34 @@ class Solution {
         return ans.toString();
     }
 }
+
+735.Asteroid Collision
+
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        Stack<Integer> st=new Stack<>();
+        for(int i=0;i<asteroids.length;i++){
+            boolean alive=true;
+            while(alive&&asteroids[i]<0&&!st.isEmpty()&&st.peek()>0){
+                if(Math.abs(asteroids[i])>st.peek()){
+                    st.pop();// cannot push immediately because element below also shld be compared bfr pushing in
+                }
+                else if(st.peek()==Math.abs(asteroids[i])){
+                    st.pop();
+                    alive=false;
+                }
+                else{
+                    alive=false;
+                }
+            }
+            if(alive){
+                st.push(asteroids[i]);
+            }
+        }
+        int[] ans=new int[st.size()];
+       for(int i=0;i<st.size();i++){
+        ans[i]=st.get(i);
+       }
+       return ans;
+    }
+}
