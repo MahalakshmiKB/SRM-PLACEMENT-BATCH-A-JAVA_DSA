@@ -29,3 +29,28 @@ class Solution {
            return st.pop();      
     }
 }
+
+
+Recursion
+
+Factorial - GFG
+
+class Solution {
+    int factorial(int n) {
+        if(n<=1) return 1;
+        return n*factorial(n-1);
+        
+    }
+}
+
+509.Fibonacci Series
+
+class Solution {
+public:
+    int fib(int n) {
+        if(n<=1){
+            return n;
+        }
+        return fib(n-1)+fib(n-2);
+    }
+};
